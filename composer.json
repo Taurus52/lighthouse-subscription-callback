@@ -1,0 +1,53 @@
+{
+    "name": "taurus52/lighthouse-subscription-callback",
+    "description": "HTTP Callback подписки для Nuwave Lighthouse 6",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "callback",
+        "graphql",
+        "lighthouse",
+        "subscriptions"
+    ],
+    "homepage": "https://github.com/Taurus52/lighthouse-subscription-callback",
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/console": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/contracts": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0",
+        "nuwave/lighthouse": "^6.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^8.22 || ^9.0 || ^10.0",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Taurus52\\LighthouseSubscriptionCallback\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Taurus52\\LighthouseSubscriptionCallback\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Taurus52\\LighthouseSubscriptionCallback\\LighthouseCallbackServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "pint": "vendor/bin/pint",
+        "test": "sh scripts/test.sh"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
