@@ -37,15 +37,15 @@ jobs:
             build/junit.xml
             build/clover.xml
 
-      - name: Update README metrics
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && success()
+      - name: Update badge endpoints
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (success() || failure())
         run: |
-          php .github/scripts/update-readme-metrics.php
-          if git diff --quiet -- README.md; then
+          php .github/scripts/update-badges.php
+          if git diff --quiet -- .github/badges/tests.json .github/badges/coverage.json; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "docs: обновить показатели тестов в README"
+          git add .github/badges/tests.json .github/badges/coverage.json
+          git commit -m "docs: обновить бейджи тестов"
           git push

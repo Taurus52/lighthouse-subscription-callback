@@ -47,10 +47,9 @@ composer test
 composer pint
 ```
 
-`composer test` печатает покрытие и пишет `build/junit.xml` и `build/clover.xml`. В CI те же команды; отчёты уходят артефактом `test-results` и в git не коммитятся. Блок показателей ниже обновляется на `main`, если цифры изменились.
+`composer test` печатает покрытие и пишет `build/junit.xml` и `build/clover.xml`. В CI те же команды; отчёты уходят артефактом `test-results` и в git не коммитятся. На `main` workflow обновляет только JSON бейджей ниже.
 
 <!-- metrics:start -->
-- Статус тестов: успешно
-- Тестов: 12
-- Покрытие строк: 91.09%
+![tests](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Taurus52/lighthouse-subscription-callback/main/.github/badges/tests.json&style=flat-square)
+![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Taurus52/lighthouse-subscription-callback/main/.github/badges/coverage.json&style=flat-square)
 <!-- metrics:end -->
